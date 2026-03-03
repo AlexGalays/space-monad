@@ -1,15 +1,22 @@
 {
   "name": "space-monad",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Option and Result ~Monad for typescript, focus is on simplicity and typesafety",
-  "main": "lib/index",
+  "main": "lib/index.js",
+  "module": "lib/esm/index.js",
+  "types": "lib/index.d.ts",
   "typings": "lib/index.d.ts",
+  "sideEffects": false,
 
   "scripts": {
-    "build": "tsc src/index.ts --lib 'es5,es2015.core' --outDir ./lib --declaration --strict",
+    "clean": "rm -rf ./lib",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types",
+    "build:esm": "tsc -p tsconfig.build.json --module ES2015 --outDir ./lib/esm --declaration false --emitDeclarationOnly false",
+    "build:cjs": "tsc -p tsconfig.build.json --module commonjs --outDir ./lib --declaration false --emitDeclarationOnly false",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --outDir ./lib",
     "pretest": "npm run build",
     "test": "jest",
-    "prepublish": "npm run build"
+    "prepublishOnly": "npm run build"
   },
 
   "files": [
